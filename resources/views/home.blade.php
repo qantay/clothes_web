@@ -1,9 +1,10 @@
 @extends('layouts.app')
 @section('content')
 <main class="pt-[120px]">
-        <section class="mx-auto max-w-[1800px] px-6 lg:px-10 mb-24">
+        <section class="mx-auto max-w-[1800px] px-6 lg:px-10 mb-24"
+                x-data="{ activeSlide:1, slides:{1, 2, 3}"    >
             <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-                <div class="relative aspect-[3/4] overflow-hidden bg-gray-100">
+                <div class="relative aspect-square lg:aspect-auto lg:h-[800px] overflow-hidden bg-gray-100">
                     <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&q=80"
                          class="w-full h-full object-cover" alt="Hero Image">
                     <span class="absolute top-6 left-6 bg-black text-white text-[9px] px-3 py-1 uppercase tracking-widest">New Arrival</span>
@@ -18,7 +19,7 @@
                         Thiết kế dành riêng cho những tín đồ thời trang hiện đại.
                     </p>
                     <a href="/shop" class="inline-block border-b border-black pb-2 text-[11px] uppercase tracking-[0.2em] hover:text-gray-400 hover:border-gray-400 transition">
-                        Shop the Collection
+                        Tìm hiểu thêm
                     </a>
                 </div>
             </div>

@@ -16,37 +16,36 @@
 
     <header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
     <div class="max-w-[1800px] mx-auto px-6 lg:px-10 py-6 flex justify-between items-center">
-        <div class="flex-1">
+        <div class="flex items-center">
             <h1 class="font-serif text-3xl tracking-[0.4em] font-light pl-10">INNOVE</h1>
         </div>
-        <nav class="hidden lg:flex gap-10 text-[13px] uppercase tracking-[0.2em]">
-            <a href="{{route('home')}}" class="hover:text-gray-400 transition">Home</a>
+        <nav class="hidden lg:flex justify-center gap-10 text-[13px] uppercase tracking-[0.2em]">
+            <a href="{{route('home')}}" class="hover:text-gray-400 transition">Trang Chủ</a>
             <div class="relative group">
-                <a href="/shop" class="hover:text-gray-400 transition flex items-center gap-1">
-                    Shop
+                <a href="/shop" class="hover:text-gray-400 transition">
+                    Sản Phẩm
                 </a>
                 <div class="absolute left-0 top-full pt-4 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50">
                     <div class="bg-white border border-gray-100 shadow-xl w-48 py-2">
                         <a href="/shop" class="block px-6 py-3 text-[11px] text-gray-600 hover:bg-gray-50 hover:text-black transition-colors border-b border-gray-50">
-                        All Products
+                        Tất cả sản phẩm
                         </a>
                         <a href="/shop_men" class="block px-6 py-3 text-[11px] text-gray-600 hover:bg-gray-50 hover:text-black transition-colors border-b border-gray-50">
-                        Men
+                        Đồ Nam
                         </a>
                         <a href="/shop_women" class="block px-6 py-3 text-[11px] text-gray-600 hover:bg-gray-50 hover:text-black transition-colors">
-                        Women
+                        Đồ Nữ
                         </a>
                     </div>
                 </div>
             </div>
-            <a href="/blog" class="hover:text-gray-400 transition">Blog</a>
-            <a href="/contactus" class="hover:text-gray-400 transition">Contact Us</a>
+            <a href="/contactus" class="hover:text-gray-400 transition">Liên Hệ</a>
         </nav>
 
-    <div class="flex-1 flex items-center justify-end gap-6">
-        <div class="relative hidden sm:block group">
+    <div class="flex items-center justify-end gap-6">
+        <div class="relative hidden sm:block group mr-4">
         <input type="text"
-                placeholder="SEARCH"
+                placeholder="Tìm kiếm..."
                 class="bg-[#f9f9f9] border border-gray-100 py-2 px-4 pr-10 text-[9px] tracking-[0.2em] focus:outline-none focus:border-black w-48 transition-all duration-500 uppercase placeholder:text-gray-300">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 group-hover:text-black transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -56,7 +55,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
                 <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
-            <span class="text-[10px] uppercase tracking-[0.2em]">Wishlist</span>
+            <span class="text-[10px] uppercase tracking-[0.2em]">Yêu thích</span>
         </a>
 
         <a href="/cart" class="flex items-center gap-2 hover:text-gray-400 transition-colors duration-300">
@@ -64,7 +63,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
             </svg>
             <span class="text-[10px] uppercase tracking-[0.2em]">
-                Cart (
+                Giỏ hàng (
                 {{ collect(session('cart', []))->sum('quantity') }}
                 )</span>
         </a>
@@ -79,12 +78,7 @@
         <!-- Account Dropdown -->
         <div x-data="{ open: false }" class="relative" @click.outside="open = false">
             @if(Auth::check())
-                <button @click="open = !open"
-                        class="flex items-center gap-2 hover:text-gray-400 transition-colors duration-300 focus:outline-none">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                    </svg>
-                    <span class="text-[10px] uppercase tracking-[0.2em] hidden xl:inline">
+                
                 {{ Auth::user()->user_name ?? Auth::user()->full_name }}
             </span>
                 </button>
@@ -115,8 +109,13 @@
                 </div>
             @else
                 <a href="{{ route('login') }}" class="flex items-center gap-2 hover:text-gray-400 transition-colors duration-300">
-                    <svg ... > ... </svg>
+                    <button @click="open = !open"
+                        class="flex items-center gap-2 hover:text-gray-400 transition-colors duration-300 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
                     <span class="text-[10px] uppercase tracking-[0.2em] hidden xl:inline">Account</span>
+                    </button>
                 </a>
             @endif
         </div>

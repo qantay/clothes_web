@@ -198,6 +198,70 @@
             @endforeach
         </div>
     </section>
+    {{-- Đánh giá của khách hàng --}}
+    <section class="mt-20 border-t border-gray-100 pt-16">
+        <div class="max-w-3xl">
+            <h3 class="text-xs tracking-[0.2em] uppercase font-medium mb-10 text-black">Khách hàng đánh giá</h3>
+            
+            <div class="flex items-center gap-10 mb-12 bg-gray-50 p-6">
+                <div class="text-center">
+                    <p class="text-4xl font-light">4.8</p>
+                    <div class="flex text-black mt-2 gap-0.5 justify-center">
+                        @for($i=0; $i<5; $i++)
+                            <svg class="w-3 h-3 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                        @endfor
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 mt-2">12 đánh giá</p>
+                </div>
+                
+                <div class="flex-1 space-y-3">
+                    <div class="flex items-center gap-3 text-[10px] uppercase tracking-widest">
+                        <span class="w-8">5 Sao</span>
+                        <div class="flex-1 h-1 bg-gray-200"><div class="w-[85%] h-full bg-black"></div></div>
+                        <span class="w-8 text-right">85%</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[10px] uppercase tracking-widest">
+                        <span class="w-8">4 Sao</span>
+                        <div class="flex-1 h-1 bg-gray-200"><div class="w-[15%] h-full bg-black"></div></div>
+                        <span class="w-8 text-right">15%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="border-b border-gray-50 pb-8">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-widest">Nguyễn Văn A</span>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-widest">15/06/2026</span>
+                    </div>
+                    <div class="flex text-black mb-3 gap-0.5">
+                        @for($i=0; $i<5; $i++)
+                            <svg class="w-3 h-3 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                        @endfor
+                    </div>
+                    <p class="text-sm text-gray-600 font-light leading-relaxed">
+                        Chất vải rất đẹp, form oversized mặc lên trông rất sang và hiện đại. Giao hàng nhanh hơn dự kiến!
+                    </p>
+                </div>
+
+                <div class="border-b border-gray-50 pb-8">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-[11px] font-bold uppercase tracking-widest">Trần Thị B</span>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-widest">10/06/2026</span>
+                    </div>
+                    <div class="flex text-black mb-3 gap-0.5">
+                        @for($i=0; $i<4; $i++)
+                            <svg class="w-3 h-3 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                        @endfor
+                        <svg class="w-3 h-3 text-gray-200 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                    </div>
+                    <p class="text-sm text-gray-600 font-light leading-relaxed">
+                        Sản phẩm tốt, đóng gói kỹ. Tuy nhiên phần tay áo hơi dài so với mình một chút.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
     <script>
         function productData(variants) {

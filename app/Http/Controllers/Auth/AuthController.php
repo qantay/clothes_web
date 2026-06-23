@@ -145,6 +145,7 @@ class AuthController extends Controller
     }
     public function logoutCustomer(){
         \Illuminate\Support\Facades\Auth::logout();
-        return redirect()->route('login');
+        session()->forget('cart');
+        return redirect()->route('home');
     }
 }

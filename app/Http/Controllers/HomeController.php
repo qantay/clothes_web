@@ -34,5 +34,31 @@ class HomeController extends Controller
             'product' => $product,
             'relatedProducts' => $relatedProducts
         ]);
+
+        
+    }
+    public function shop() {
+    // Lấy tất cả sản phẩm hoặc phân trang
+    $products = Product::with(['category', 'brand', 'material', 'variants.images'])->paginate(12);
+    
+    return view('shop', [
+        'products' => $products,
+    ]);
+    }
+    public function shop_men() {
+    // Lấy tất cả sản phẩm hoặc phân trang
+    $products = Product::with(['category', 'brand', 'material', 'variants.images'])->paginate(12);
+    
+    return view('shop', [
+        'products' => $products,
+    ]);
+    }
+    public function shop_women() {
+    // Lấy tất cả sản phẩm hoặc phân trang
+    $products = Product::with(['category', 'brand', 'material', 'variants.images'])->paginate(12);
+    
+    return view('shop', [
+        'products' => $products,
+    ]);
     }
 }

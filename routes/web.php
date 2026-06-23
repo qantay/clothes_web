@@ -2,9 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-});
+Route::get('/shop', [\App\Http\Controllers\HomeController::class, 'shop'])
+    ->name('shop');
+Route::get('/shop_men', [\App\Http\Controllers\HomeController::class, 'shop_men'])
+    ->name('shop_men');
+Route::get('/shop_women', [\App\Http\Controllers\HomeController::class, 'shop_women'])
+    ->name('shop_women');
+// Route::get('/', function () {
+//     return view('home');
+// });
 //customer
 //register
 Route::get('/register', [\App\Http\Controllers\Auth\AuthController::class, 'register'])
@@ -68,8 +74,6 @@ Route::post('/order/{order}/cancel', [\App\Http\Controllers\OrderController::cla
 
 
 
-
-
 //admin - login/logout
 Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -79,11 +83,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('loginProcess');
     Route::get('/logout', [\App\Http\Controllers\UserController::class, 'logout'])
         ->name('logoutAdmin');
+    //admin - dashboard
+    Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])
+        ->name('dashboard');
 
     Route::middleware(['auth', 'admin'])->group(function (){
-        //admin - dashboard
-        Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])
-            ->name('dashboard');
+
+
         //account
         Route::prefix('users')->group(function () {
             Route::get('/', [\App\Http\Controllers\UserController::class, 'index'])
